@@ -1,0 +1,128 @@
+name: Release
+
+# Builds the Tauri NSIS installer on Windows, the web installer (bootstrapper) on Linux,
+# and publishes both to a GitHub Release.
+# Binaries are NOT code-signed: Windows SmartScreen will warn on first run (see installer/README.md).
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (created if it does not exist)'
+        required: true
+        default: 'v0.1.0'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.event.inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+env:
+  RELEASE_TAG: ${{ github.event.inputs.tag || github.ref_name }}
+
+jobs:
+  app:
+    name: App installer (Windows)
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: '. -> target'
+
+      - name: Install npm dependencies
+        run: npm ci
+
+      - name: Fetch sing-box and wintun into src-tauri/resources
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/fetch-core.ps1
+
+      - name: Build Tauri app (NSIS)
+        run: npm run tauri build
+
+      - name: Find and rename the NSIS installer
+        shell: pwsh
+        run: |
+          $found = Get-ChildItem -Path 'target', 'src-tauri/target' -Recurse -Filter '*-setup.exe' -ErrorAction SilentlyContinue |
+            Where-Object { $_.FullName -match 'bundle[\\/]nsis[\\/]' } |
+            Sort-Object LastWriteTime -Descending |
+            Select-Object -First 1
+          if (-not $found) {
+            Get-ChildItem -Path 'target', 'src-tauri/target' -Recurse -Filter '*.exe' -ErrorAction SilentlyContinue |
+              Where-Object { $_.FullName -match 'bundle' } | ForEach-Object { Write-Host $_.FullName }
+            throw 'NSIS installer (*-setup.exe) not found after tauri build.'
+          }
+          Write-Host "Found: $($found.FullName) ($($found.Length) bytes)"
+          New-Item -ItemType Directory -Force -Path 'out' | Out-Null
+          Copy-Item -LiteralPath $found.FullName -Destination 'out/Aegis-VPN-Setup.exe' -Force
+          if ((Get-Item 'out/Aegis-VPN-Setup.exe').Length -lt 5MB) { throw 'Installer is suspiciously small.' }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Aegis-VPN-Setup.exe
+          path: out/Aegis-VPN-Setup.exe
+          if-no-files-found: error
+
+  bootstrapper:
+    name: Web installer (bootstrapper)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build Aegis-VPN-Installer.exe
+        env:
+          APP_REPO: ${{ github.repository }}
+          APP_ASSET: Aegis-VPN-Setup.exe
+          OUT_FILE: ${{ github.workspace }}/out/Aegis-VPN-Installer.exe
+        run: bash installer/build.sh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Aegis-VPN-Installer.exe
+          path: out/Aegis-VPN-Installer.exe
+          if-no-files-found: error
+
+  release:
+    name: Publish GitHub Release
+    needs: [app, bootstrapper]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: List files
+        run: ls -l dist
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ env.RELEASE_TAG }}
+          target_commitish: ${{ github.sha }}
+          name: Aegis VPN ${{ env.RELEASE_TAG }}
+          draft: false
+          prerelease: false
+          make_latest: true
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          files: |
+            dist/Aegis-VPN-Setup.exe
+            dist/Aegis-VPN-Installer.exe

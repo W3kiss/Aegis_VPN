@@ -1,0 +1,30 @@
+[Unit]
+Description=Aegis VPN subscription server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=aegis
+Group=aegis
+ExecStart=/usr/bin/python3 -I @INSTALL_DIR@/aegis-sub.py serve --data @STATE_DIR@/sub.json --bind 0.0.0.0 --port @SUB_PORT@
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6
+RestrictNamespaces=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+CapabilityBoundingSet=
+SystemCallFilter=@system-service
+ReadOnlyPaths=@STATE_DIR@
+
+[Install]
+WantedBy=multi-user.target

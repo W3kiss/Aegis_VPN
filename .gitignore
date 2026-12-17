@@ -1,0 +1,14 @@
+# сборка и зависимости
+/target
+/node_modules
+/build
+/.svelte-kit
+/src-tauri/gen
+/src-tauri/target
+/src-tauri/resources/sing-box.exe
+/src-tauri/resources/sing-box
+/src-tauri/resources/wintun.dll
+# локальные файлы
+/dist
+*.log
+.DS_Store

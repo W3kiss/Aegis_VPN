@@ -1,0 +1,290 @@
+/* ---------- Базовые токены и темы ---------- */
+:root {
+  --font: 'Inter', 'SF Pro Display', 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --mono: ui-monospace, 'Cascadia Mono', 'SF Mono', Consolas, monospace;
+  --radius: 16px;
+  --ease: 0.3s ease;
+  color-scheme: dark;
+}
+
+/* 1. Proton Emerald */
+:root,
+[data-theme='emerald'] {
+  --bg: #14151a;
+  --panel-bg: #1c1e26;
+  --panel-border: 1px solid #272a35;
+  --panel-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  --panel-filter: none;
+  --panel-2: #242732;
+  --panel-3: #2e313e;
+  --line: #2a2d39;
+  --text: #f1f3f7;
+  --muted: #8d93a5;
+  --accent: #10b981;
+  --accent-2: #34d399;
+  --up: #38bdf8;
+  --accent-ink: #03150e;
+  --accent-grad: linear-gradient(135deg, #34d399, #10b981 55%, #0d9488);
+  --glow: 16, 185, 129;
+  --ok: #10b981;
+  --bad: #f87171;
+  --warn: #fbbf24;
+  --map-fill: #2a2d3a;
+  --map-stroke: #14151a;
+  --map-hi: rgba(16, 185, 129, 0.45);
+  --btn-glass: rgba(255, 255, 255, 0.07);
+}
+
+/* 2. Liquid Glass */
+[data-theme='glass'] {
+  --bg: #070b1f;
+  --panel-bg: rgba(255, 255, 255, 0.075);
+  --panel-border: 1px solid rgba(255, 255, 255, 0.18);
+  --panel-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.25), 0 20px 50px rgba(2, 6, 30, 0.45);
+  --panel-filter: blur(24px) saturate(180%);
+  --panel-2: rgba(255, 255, 255, 0.09);
+  --panel-3: rgba(255, 255, 255, 0.16);
+  --line: rgba(255, 255, 255, 0.14);
+  --text: #f4f8ff;
+  --muted: #a5b4d4;
+  --accent: #4cc9f0;
+  --accent-2: #8ea2ff;
+  --up: #c4b5fd;
+  --accent-ink: #03111c;
+  --accent-grad: linear-gradient(120deg, #4cc9f0, #7b8cff 50%, #b48cff);
+  --glow: 76, 201, 240;
+  --ok: #5eead4;
+  --bad: #ff8fa3;
+  --warn: #fcd34d;
+  --map-fill: rgba(255, 255, 255, 0.1);
+  --map-stroke: rgba(255, 255, 255, 0.18);
+  --map-hi: rgba(76, 201, 240, 0.5);
+  --btn-glass: rgba(255, 255, 255, 0.13);
+}
+
+/* 3. Starlight / Deep Space */
+[data-theme='starlight'] {
+  --bg: #06051a;
+  --panel-bg: rgba(22, 17, 52, 0.72);
+  --panel-border: 1px solid rgba(139, 92, 246, 0.25);
+  --panel-shadow: 0 14px 40px rgba(2, 0, 20, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --panel-filter: blur(10px);
+  --panel-2: rgba(40, 30, 86, 0.6);
+  --panel-3: rgba(62, 46, 128, 0.6);
+  --line: rgba(139, 92, 246, 0.22);
+  --text: #f1edff;
+  --muted: #9c93c4;
+  --accent: #8b5cf6;
+  --accent-2: #38bdf8;
+  --up: #38bdf8;
+  --accent-ink: #0b0620;
+  --accent-grad: linear-gradient(120deg, #8b5cf6, #38bdf8);
+  --glow: 139, 92, 246;
+  --ok: #38bdf8;
+  --bad: #fb7185;
+  --warn: #fbbf24;
+  --map-fill: rgba(80, 60, 160, 0.34);
+  --map-stroke: rgba(160, 140, 255, 0.22);
+  --map-hi: rgba(56, 189, 248, 0.45);
+  --btn-glass: rgba(139, 92, 246, 0.2);
+}
+
+/* 4. Cyber Crimson / Obsidian */
+[data-theme='crimson'] {
+  --bg: #0d0d0f;
+  --panel-bg: #141416;
+  --panel-border: 1px solid #26262a;
+  --panel-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  --panel-filter: none;
+  --panel-2: #1c1c20;
+  --panel-3: #28282e;
+  --line: #2a2a30;
+  --text: #f4f1f1;
+  --muted: #8f8a8c;
+  --accent: #ff3b4e;
+  --accent-2: #ffb020;
+  --up: #ffb020;
+  --accent-ink: #1a0407;
+  --accent-grad: linear-gradient(120deg, #ff3b4e, #ff7a2f 60%, #ffb020);
+  --glow: 255, 59, 78;
+  --ok: #ffb020;
+  --bad: #ff3b4e;
+  --warn: #ffb020;
+  --map-fill: #1d1d21;
+  --map-stroke: #0d0d0f;
+  --map-hi: rgba(255, 59, 78, 0.45);
+  --btn-glass: rgba(255, 255, 255, 0.06);
+}
+
+/* ---------- Общее ---------- */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.4;
+  overflow: hidden;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color var(--ease), color var(--ease);
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+  user-select: text;
+}
+
+.surface {
+  background: var(--panel-bg);
+  border: var(--panel-border);
+  box-shadow: var(--panel-shadow);
+  -webkit-backdrop-filter: var(--panel-filter);
+  backdrop-filter: var(--panel-filter);
+  border-radius: var(--radius);
+  transition: background-color var(--ease), border-color var(--ease), box-shadow var(--ease);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--muted) 35%, transparent);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 2px;
+}
+
+/* ---------- Фоновые эффекты тем ---------- */
+.bgfx {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.bgfx > div {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+[data-theme='emerald'] .bgfx .fx-emerald,
+[data-theme='glass'] .bgfx .fx-glass,
+[data-theme='starlight'] .bgfx .fx-starlight,
+[data-theme='crimson'] .bgfx .fx-crimson {
+  opacity: 1;
+}
+
+.fx-emerald {
+  background: radial-gradient(900px 460px at 50% -12%, rgba(16, 185, 129, 0.2), transparent 70%);
+}
+
+.fx-glass {
+  background:
+    radial-gradient(900px 600px at 12% 8%, rgba(76, 201, 240, 0.45), transparent 60%),
+    radial-gradient(800px 640px at 88% 18%, rgba(99, 102, 241, 0.55), transparent 60%),
+    radial-gradient(900px 700px at 50% 110%, rgba(14, 116, 144, 0.55), transparent 60%),
+    linear-gradient(160deg, #0a1030, #0b1a46 55%, #07243f);
+}
+.fx-glass i {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.55;
+  animation: drift 22s ease-in-out infinite alternate;
+}
+.fx-glass i:nth-child(1) { width: 420px; height: 420px; left: -80px; top: 30%; background: #22d3ee; }
+.fx-glass i:nth-child(2) { width: 480px; height: 480px; right: -120px; top: -120px; background: #6366f1; animation-delay: -7s; }
+.fx-glass i:nth-child(3) { width: 380px; height: 380px; left: 40%; bottom: -160px; background: #0ea5e9; animation-delay: -13s; }
+@keyframes drift {
+  to { transform: translate3d(60px, -40px, 0) scale(1.12); }
+}
+
+.fx-starlight {
+  background:
+    radial-gradient(700px 480px at 78% 12%, rgba(139, 92, 246, 0.32), transparent 65%),
+    radial-gradient(640px 520px at 12% 88%, rgba(56, 189, 248, 0.2), transparent 65%),
+    radial-gradient(1000px 600px at 50% 50%, rgba(46, 16, 101, 0.4), transparent 70%),
+    #06051a;
+}
+.fx-starlight .stars {
+  position: absolute;
+  inset: 0;
+  background-repeat: repeat;
+  animation: twinkle 4.5s ease-in-out infinite alternate;
+}
+.fx-starlight .s1 {
+  background-image:
+    radial-gradient(1.4px 1.4px at 12% 22%, #fff, transparent),
+    radial-gradient(1px 1px at 38% 64%, #cbd5ff, transparent),
+    radial-gradient(1.6px 1.6px at 71% 18%, #fff, transparent),
+    radial-gradient(1px 1px at 86% 72%, #a5b4fc, transparent),
+    radial-gradient(1.2px 1.2px at 55% 88%, #fff, transparent),
+    radial-gradient(1px 1px at 24% 90%, #bae6fd, transparent);
+  background-size: 520px 460px;
+}
+.fx-starlight .s2 {
+  background-image:
+    radial-gradient(1px 1px at 8% 60%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 47% 30%, #e9d5ff, transparent),
+    radial-gradient(1px 1px at 92% 40%, #fff, transparent),
+    radial-gradient(1.2px 1.2px at 63% 52%, #bae6fd, transparent),
+    radial-gradient(1px 1px at 30% 8%, #fff, transparent);
+  background-size: 380px 340px;
+  animation-delay: -2.2s;
+  animation-duration: 6s;
+}
+@keyframes twinkle {
+  from { opacity: 0.35; }
+  to { opacity: 1; }
+}
+
+.fx-crimson {
+  background:
+    radial-gradient(800px 420px at 50% -14%, rgba(255, 59, 78, 0.16), transparent 70%),
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.018) 0 2px, transparent 2px 6px),
+    repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.35) 0 2px, transparent 2px 6px),
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px) 0 0 / 44px 44px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px) 0 0 / 44px 44px,
+    #0d0d0f;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
